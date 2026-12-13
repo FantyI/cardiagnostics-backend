@@ -4,6 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY server/app.py server/schemas.py server/polza.py server/*_*.sql ./server/
+COPY server/legal/registration-consent.json ./server/legal/
 USER 10001
 EXPOSE 8000
 CMD ["sh", "-c", "python -m server.app && exec uvicorn server.app:create_app --factory --host 0.0.0.0 --port 8000"]
